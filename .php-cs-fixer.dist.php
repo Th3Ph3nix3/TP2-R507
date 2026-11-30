@@ -1,10 +1,8 @@
 <?php
 
-$finder = PhpCsFixer\Finder::create()
+$finder = (new PhpCsFixer\Finder())
     ->in(__DIR__)
-    ->in('var')
-    ->exclude('vendor')
-;
+    ->exclude(['vendor', 'var', 'node_modules', 'public/bundles']);
 
 return(new PhpCsFixer\Config())
     ->setRules([
