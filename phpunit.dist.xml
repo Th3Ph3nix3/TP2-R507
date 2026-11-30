@@ -10,6 +10,7 @@
         <server name="APP_ENV" value="test" force="true" />
         <server name="APP_DEBUG" value="1" />
         <env name="SYMFONY_DEPRECATIONS_HELPER" value="disabled" />
+        <env name="APP_BASE_DOMAIN" value="r507.iut-nevers.fr" force="true" />
     </php>
     <testsuites>
         <testsuite name="Project Test Suite">
