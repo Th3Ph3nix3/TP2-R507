@@ -44,7 +44,7 @@ class ContactCrudController extends AbstractCrudController
             ->add(Crud::PAGE_DETAIL, $markAsArchived);
     }
 
-    public function markAsTreated(Request $request, EntityManagerInterface $em)
+    public function markAsTreated(Request $request, EntityManagerInterface $em): RedirectResponse
     {
         $object = $em->find(Contact::class, $request->query->get('entityId'));
 
@@ -62,7 +62,7 @@ class ContactCrudController extends AbstractCrudController
         return $this->redirectToRoute('admin_contact_detail', ['entityId' => $object->getId()]);
     }
 
-    public function markAsArchived(Request $request, EntityManagerInterface $em)
+    public function markAsArchived(Request $request, EntityManagerInterface $em): RedirectResponse
     {
         $object = $em->find(Contact::class, $request->query->get('entityId'));
 
