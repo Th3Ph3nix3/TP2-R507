@@ -68,8 +68,8 @@ jobs:
       
       - name: Install Symfony CLI
         run: |
-          curl -sS https://get.symfony.com/cli/installer | bash
-          echo "$HOME/.symfony5/bin" >> $GITHUB_PATH
+          curl -sS https://get.symfony.com/cli/installer | bash -s -- --install-dir="$HOME/bin"
+          echo "$HOME/bin" >> $GITHUB_PATH
 
       - name: Symfony security check
         run: symfony check:security
