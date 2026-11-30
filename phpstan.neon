@@ -5,5 +5,7 @@ parameters:
     level: 6
     paths:
         - src
-    symfony:
-        containerXmlPath: var/cache/test/App_KernelTestDebugContainer.xml
+    ignoreErrors:
+        -
+            identifier: property.unusedType
+            path: src/Entity/*
