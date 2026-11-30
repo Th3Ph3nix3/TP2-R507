@@ -9,22 +9,23 @@ class ContactControllerTest extends WebTestCase
     public function testContactFormDisplay(): void
     {
         $client = static::createClient();
-        $client->request('GET', '/contact');
+        $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Contact');
+        $this->assertSelectorExists('form');
     }
+
     public function testContactFormSubmission(): void
     {
         $client = static::createClient();
-        $client->request('GET', '/contact');
+        $client->request('GET', '/');
 
-        $client->submitForm('Send', [
-            'contact[name]' => 'John Doe',
-            'contact[email]' => 'john@example.com',
-            'contact[message]' => 'Test message'
+        $client->submitForm('Envoyer', [
+            'form[firstName]' => 'John',
+            'form[name]' => 'Doe',
+            'form[message]' => 'Test message',
         ]);
 
-        $this->assertResponseRedirects('/contact/success');
+        $this->assertResponseRedirects('/');
     }
 }
