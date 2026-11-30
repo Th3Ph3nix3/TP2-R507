@@ -54,5 +54,11 @@ jobs:
         run: |
           php bin/phpunit --coverage-text --coverage-clover=coverage.xml
       
+      - name: Warm up cache
+        run: php bin/console cache:warmup --env=test
+        env:
+          DATABASE_URL: mysql://symfony:symfony@127.0.0.1:3306/symfony
+          APP_BASE_DOMAIN: r507.iut-nevers.fr
+
       - name: PHPStan Static Analysis
         run: vendor/bin/phpstan analyse

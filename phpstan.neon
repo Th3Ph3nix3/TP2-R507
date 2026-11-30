@@ -1,6 +1,9 @@
-parameters :
-    level : 6
-    paths :
+includes:
+    - vendor/phpstan/phpstan-symfony/extension.neon
+
+parameters:
+    level: 6
+    paths:
         - src
-    symfony :
-        container_xml_path: var/cache/dev/App_KernelDevDebugContainer.xml
+    symfony:
+        containerXmlPath: var/cache/test/App_KernelTestDebugContainer.xml
